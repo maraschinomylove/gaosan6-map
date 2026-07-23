@@ -1,0 +1,18 @@
+# Render 部署配置（零依赖 Python 应用）
+# 文档：https://render.com/docs/web-services
+services:
+  - type: web
+    name: gaosan6-band-map
+    runtime: python
+    plan: free                 # 免费版：稳定子域名、免信用卡；久不访问会休眠（唤醒约 30-60 秒）
+    region: singapore          # 离中国最近的区域，同学打开更快
+    branch: main
+    buildCommand: pip install -r requirements.txt
+    startCommand: python server.py
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12"
+      # 访问口令：默认 classsix666。想改口令，在这里改值，或去 Render 控制台 Environment 改后重新部署。
+      - key: ACCESS_CODE
+        value: "classsix666"
